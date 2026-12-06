@@ -2,7 +2,6 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <!-- RWD：讓手機以裝置寬度顯示 -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>苗栗綠行通｜低碳通勤計算器</title>
 
@@ -27,71 +26,46 @@
       background: linear-gradient(180deg, var(--green-100), #fff 300px);
       line-height: 1.6;
     }
-
-    /* ===== 標題區 ===== */
-    header {
-      background: var(--green-700);
-      color: #fff;
-      text-align: center;
-      padding: 28px 16px;
-    }
+    header { background: var(--green-700); color: #fff; text-align: center; padding: 28px 16px; }
     header h1 { margin: 0 0 6px; font-size: 1.7rem; }
     header p  { margin: 0; opacity: .9; }
-
     main { max-width: 960px; margin: 0 auto; padding: 20px 16px 48px; }
 
-    /* ===== 卡片 ===== */
     .card {
-      background: #fff;
-      border-radius: var(--radius);
+      background: #fff; border-radius: var(--radius);
       box-shadow: 0 2px 10px rgba(0,0,0,.08);
-      padding: 20px;
-      margin-bottom: 20px;
+      padding: 20px; margin-bottom: 20px;
     }
     .card h2 { margin: 0 0 14px; color: var(--green-900); font-size: 1.25rem; }
 
     /* ===== 表單 ===== */
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .tabs label {
-      flex: 1 1 140px;
-      text-align: center;
-      padding: 10px;
-      border: 2px solid var(--green-500);
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--green-700);
-    }
-    .tabs input { display: none; }
-    .tabs input:checked + span { color: #fff; }
-    .tabs label:has(input:checked) { background: var(--green-700); color: #fff; }
-
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .field { margin-bottom: 14px; }
     .field label { display: block; font-weight: 600; margin-bottom: 4px; }
     select, input[type="number"] {
-      width: 100%;
-      padding: 10px 12px;
-      font-size: 1rem;
-      border: 1.5px solid #b0bec5;
-      border-radius: 10px;
-      background: #fff;
+      width: 100%; padding: 10px 12px; font-size: 1rem;
+      border: 1.5px solid #b0bec5; border-radius: 10px; background: #fff;
     }
-    select:focus, input:focus { outline: 3px solid #a5d6a7; border-color: var(--green-500); }
-
+    select:focus, input:focus, button:focus-visible { outline: 3px solid #a5d6a7; border-color: var(--green-500); }
     .hint { font-size: .9rem; color: #546e7a; margin-top: 4px; }
-    .hidden { display: none; }
-    .error { color: #c62828; font-weight: 600; }
+    .error { color: #c62828; font-weight: 600; min-height: 1.2em; }
 
-    /* ===== 結果：三種交通工具並排 ===== */
-    .compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .mode {
-      border-radius: var(--radius);
-      padding: 14px 10px;
-      text-align: center;
-      background: var(--green-50);
-      border: 2px solid transparent;
+    .dist-wrap { display: flex; gap: 8px; align-items: stretch; }
+    .dist-wrap input { flex: 1; }
+    .btn-reset {
+      padding: 0 14px; border: 1.5px solid var(--green-500); background: #fff;
+      color: var(--green-700); border-radius: 10px; font-weight: 600; cursor: pointer; white-space: nowrap;
     }
+    .btn-reset:hover { background: var(--green-100); }
+
+    .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .82rem; font-weight: 700; }
+    .tag-google   { background: #e3f2fd; color: #1565c0; }
+    .tag-estimate { background: #fff8e1; color: #ef6c00; }
+    .tag-manual   { background: #f3e5f5; color: #6a1b9a; }
+
+    /* ===== 結果 ===== */
+    .compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .mode { border-radius: var(--radius); padding: 14px 10px; text-align: center; background: var(--green-50); border: 2px solid transparent; }
     .mode.bus { border-color: var(--green-500); background: var(--green-100); }
     .mode .icon { font-size: 2rem; }
     .mode .name { font-weight: 700; margin: 4px 0; }
@@ -99,35 +73,34 @@
     .mode .unit { font-size: .85rem; color: #607d8b; }
     .mode .sub  { margin-top: 8px; font-size: .9rem; }
 
-    /* ===== 長條圖 ===== */
-    .bars .bar-row { display: grid; grid-template-columns: 70px 1fr 90px; gap: 8px; align-items: center; margin: 8px 0; }
+    .bars .bar-row { display: grid; grid-template-columns: 70px 1fr 100px; gap: 8px; align-items: center; margin: 8px 0; }
     .bar-track { background: #eceff1; border-radius: 999px; height: 22px; overflow: hidden; }
     .bar-fill  { height: 100%; width: 0; border-radius: 999px; transition: width .5s ease; }
-    .bar-car   { background: var(--orange); }
-    .bar-moto  { background: var(--yellow); }
-    .bar-bus   { background: var(--green-500); }
+    .bar-car { background: var(--orange); } .bar-moto { background: var(--yellow); } .bar-bus { background: var(--green-500); }
     .bar-value { text-align: right; font-weight: 700; font-size: .95rem; }
 
-    /* ===== 減碳亮點 ===== */
-    .highlight {
-      background: linear-gradient(135deg, var(--green-700), var(--green-500));
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 20px;
-      text-align: center;
-    }
+    .highlight { background: linear-gradient(135deg, var(--green-700), var(--green-500)); color: #fff; border-radius: var(--radius); padding: 20px; text-align: center; }
     .highlight .big { font-size: 2.2rem; font-weight: 800; }
     .highlight .tree { font-size: 1.6rem; margin-top: 6px; word-break: break-all; }
     .highlight .small { opacity: .9; font-size: .95rem; }
 
+    /* ===== 計算方式說明 ===== */
+    table.coef { width: 100%; border-collapse: collapse; font-size: .95rem; margin: 8px 0 14px; }
+    table.coef th, table.coef td { border: 1px solid #cfd8dc; padding: 8px 10px; text-align: left; vertical-align: top; }
+    table.coef th { background: var(--green-100); }
+    .formula { background: var(--green-50); border-left: 4px solid var(--green-500); padding: 10px 14px; border-radius: 8px; margin: 8px 0; font-size: .95rem; }
+    .formula code { font-family: Consolas, "Courier New", monospace; }
+    .worked { background: #fffde7; border-radius: 8px; padding: 10px 14px; font-size: .95rem; }
+    .note { font-size: .88rem; color: #78909c; }
+    .table-scroll { overflow-x: auto; }
+
     footer { text-align: center; color: #78909c; font-size: .85rem; padding: 16px; }
 
-    /* ===== 手機版調整 ===== */
     @media (max-width: 600px) {
       .row { grid-template-columns: 1fr; }
       .compare { grid-template-columns: 1fr; }
       .mode { display: grid; grid-template-columns: 48px 1fr; text-align: left; align-items: center; }
-      .bars .bar-row { grid-template-columns: 56px 1fr 78px; }
+      .bars .bar-row { grid-template-columns: 56px 1fr 88px; }
     }
   </style>
 </head>
@@ -139,50 +112,44 @@
   </header>
 
   <main>
-    <!-- ===== 輸入區 ===== -->
+    <!-- ===== ① 輸入區 ===== -->
     <section class="card" aria-label="輸入條件">
       <h2>① 輸入你的通勤條件</h2>
 
-      <!-- 輸入方式切換 -->
-      <div class="tabs" role="radiogroup" aria-label="輸入方式">
-        <label><input type="radio" name="mode" value="town" checked /><span>選擇起訖鄉鎮</span></label>
-        <label><input type="radio" name="mode" value="manual" /><span>手動輸入距離</span></label>
-      </div>
-
-      <!-- 方式一：起訖鄉鎮 -->
-      <div id="panel-town">
-        <div class="row">
-          <div class="field">
-            <label for="from">起點</label>
-            <select id="from"></select>
-          </div>
-          <div class="field">
-            <label for="to">終點</label>
-            <select id="to"></select>
-          </div>
-        </div>
-        <p class="hint" id="town-hint">請選擇起點與終點（系統自動帶入單程距離）。</p>
-      </div>
-
-      <!-- 方式二：手動輸入 -->
-      <div id="panel-manual" class="hidden">
+      <div class="row">
         <div class="field">
-          <label for="distance">單程通勤距離（公里）</label>
-          <input id="distance" type="number" min="0" step="0.1" value="10" inputmode="decimal" />
+          <label for="from">起點（苗栗縣 18 鄉鎮市）</label>
+          <select id="from"></select>
+        </div>
+        <div class="field">
+          <label for="to">終點</label>
+          <select id="to"></select>
         </div>
       </div>
 
-      <!-- 每週通勤天數 -->
+      <div class="field">
+        <label for="distance">單程通勤距離（公里）</label>
+        <div class="dist-wrap">
+          <input id="distance" type="number" min="0" step="0.1" inputmode="decimal" />
+          <button type="button" id="reset-dist" class="btn-reset" title="還原為系統預估距離">↺ 還原預估</button>
+        </div>
+        <p class="hint">
+          選好起訖鄉鎮會<b>自動帶入預估公路距離</b>；你也可以直接修改公里數。
+          距離來源：<span id="dist-tag" class="tag tag-estimate">—</span>
+        </p>
+        <p class="hint" id="town-hint"></p>
+      </div>
+
       <div class="field">
         <label for="days">每週通勤天數</label>
         <input id="days" type="number" min="1" max="7" step="1" value="5" inputmode="numeric" />
-        <p class="hint">計算以「來回通勤」、一年 52 週為準。</p>
+        <p class="hint">以「來回通勤」、一年 52 週計算。</p>
       </div>
 
       <p id="error" class="error" role="alert"></p>
     </section>
 
-    <!-- ===== 結果區 ===== -->
+    <!-- ===== ② 結果區 ===== -->
     <section class="card" aria-label="計算結果">
       <h2>② 三種交通方式比較</h2>
       <p class="hint" id="summary-line"></p>
@@ -222,7 +189,7 @@
       </div>
     </section>
 
-    <!-- ===== 減碳亮點 ===== -->
+    <!-- ===== ③ 減碳亮點 ===== -->
     <section class="card" aria-label="減碳成果">
       <h2>③ 改搭公車，你一年可以減少…</h2>
       <div class="highlight">
@@ -236,11 +203,50 @@
         <b id="save-moto">0</b> 公斤（約 <b id="tree-moto">0</b> 棵樹）。
       </p>
     </section>
+
+    <!-- ===== ④ 計算方式與係數說明 ===== -->
+    <section class="card" aria-label="計算方式與係數說明">
+      <h2>④ 計算方式與係數說明</h2>
+
+      <h3 style="margin:0;">各交通工具碳排放係數</h3>
+      <div class="table-scroll">
+        <table class="coef">
+          <thead>
+            <tr><th>交通工具</th><th>係數（kg CO₂e／km）</th><th>資料出處</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>🚗 自行開車</td><td><b id="coef-car">—</b></td><td id="src-car">—</td></tr>
+            <tr><td>🛵 騎機車</td><td><b id="coef-moto">—</b></td><td id="src-moto">—</td></tr>
+            <tr><td>🚌 搭公車</td><td><b id="coef-bus">—</b></td><td id="src-bus">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">係數單位為「每人每公里」（kg CO₂e／人公里）。</p>
+
+      <h3 style="margin:14px 0 0;">計算公式</h3>
+      <div class="formula">
+        <div>單日排放 ＝ <code>單程距離 × 2（來回）× 係數</code></div>
+        <div>一年排放 ＝ <code>單日排放 × 每週通勤天數 × 52 週</code></div>
+        <div>一年減碳量 ＝ <code>原交通工具一年排放 − 公車一年排放</code></div>
+        <div>相當於種樹 ＝ <code>一年減碳量 ÷ 每棵樹年吸碳量（<span id="tree-factor">—</span> kg）</code></div>
+      </div>
+
+      <h3 style="margin:14px 0 6px;">以你目前的輸入為例（開車）</h3>
+      <div class="worked" id="worked-example">—</div>
+
+      <h3 style="margin:14px 0 0;">距離如何估算？</h3>
+      <p class="note" style="margin-top:6px;">
+        山線重點路線（苗栗市、公館鄉、大湖鄉、頭份市、竹南鎮之間）為 AI 協助產生的估計公路距離；
+        其餘組合以「兩鄉鎮中心點直線距離 × 道路曲折係數 <span id="circuity">1.3</span>」估算，
+        山區實際道路更彎，可能有明顯誤差，歡迎直接修改公里數。
+        本工具結果為估算值，僅供教育與倡議使用。
+      </p>
+    </section>
   </main>
 
   <footer>
-    苗栗綠行通 × 115 年苗青創想家黑客松<br />
-    係數與距離為參考值，詳見 README.md 之資料來源說明
+    苗栗綠行通｜課堂展示作品<br />
+    距離與係數為估算參考值
   </footer>
 
   <script src="script.js"></script>
